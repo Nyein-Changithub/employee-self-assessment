@@ -20,7 +20,14 @@ Route::prefix('demo')->name('demo.')->group(function () {
     $controller = \App\Http\Controllers\Demo\PortfolioDemoController::class;
     Route::get('/login', [$controller, 'loginForm'])->name('login');
     Route::post('/login', [$controller, 'login'])->middleware('throttle:20,1')->name('login.attempt');
-    Route::get('/', [$controller, 'dashboard'])->name('dashboard');
+    $workspace = \App\Http\Controllers\Demo\WorkspaceController::class;
+    Route::get('/', [$workspace, 'index'])->name('dashboard');
+    Route::get('/assessment', [$controller, 'dashboard'])->name('assessment');
+    Route::get('/admin/{table?}', [$workspace, 'index'])->name('admin');
+    Route::post('/admin/{table}/save', [$workspace, 'save'])->middleware('throttle:60,1')->name('admin.save');
+    Route::post('/admin/{table}/{id}/delete', [$workspace, 'delete'])->middleware('throttle:60,1')->name('admin.delete');
+    Route::post('/workspace/reset', [$workspace, 'reset'])->name('workspace.reset');
+    Route::get('/export', [$workspace, 'export'])->name('export');
     Route::post('/submit', [$controller, 'submit'])->middleware('throttle:20,1')->name('submit');
     Route::post('/reset', [$controller, 'reset'])->name('reset');
     Route::post('/logout', [$controller, 'logout'])->name('logout');

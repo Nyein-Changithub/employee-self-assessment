@@ -274,17 +274,26 @@ public sample credentials:
 - Email: `demo@example.com`
 - Password: `PortfolioDemo2026!`
 
-This is a separate fixture-only preview, not an admin account. It never calls
-`Auth::login`, reads employee tables, or writes assessment records. Visitors can
-submit fictional answers, review the session result, and reset their sample.
-The full application still handles real persistence, RBAC, localization, and
-exports outside this sandbox. Demo access grants no permissions to `/admin`.
+The credentials are prefilled on the demo sign-in page. Signing in opens
+`/demo`, an editable admin-style dashboard with assessment periods, questions,
+users, roles, permissions, departments, positions, submissions, and CSV export.
+Visitors can create, edit, and delete sample management records, submit the
+sample employee form, review/export results, and reset their workspace.
 
-The demo uses the existing Laravel session configuration (cookie sessions on
-Vercel); no account seeder, migration, or production data change is required.
-Deploy the app before publishing the new `/demo/login` link on the portfolio.
-Do not use real employee details in demo answers. Demo pages are English only.
+This is a **separate temporary demo implementation**, not a login to the
+production database-backed admin. Sample role/permission edits demonstrate
+management interfaces and do not change authorization in the real application.
+No real employees, stored production assessments, or admin credentials are used.
+Demo pages are English only; the main application retains its bilingual UI.
 
-Run `php artisan test --filter=PortfolioDemoTest` for session isolation,
-validation, escaping, and no-database-access checks. Run `npm run build` before
-deployment so the new Blade class names are present in the Tailwind bundle.
+Only a random workspace key is stored in the existing Laravel session. Sample
+records live in a private JSON file under the system temporary directory,
+expire after two hours, and may reset on a serverless cold start or restart.
+Demo records are capped at 20 per list. No migration or seeder is required.
+Use fictional information only. Full DB persistence, production RBAC checks,
+and Excel/PDF export remain part of the actual application, not the demo store.
+Deploy the application before publishing the portfolio demo link.
+
+Run `php artisan test --filter=PortfolioDemoTest` for fixture CRUD, isolation,
+validation, escaping, export, and no-database-access checks. Run `npm run build`
+before deployment to include the new Blade classes in the Tailwind bundle.

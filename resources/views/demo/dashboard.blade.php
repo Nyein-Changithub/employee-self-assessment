@@ -2,8 +2,8 @@
 @section('title', 'Assessment Portfolio Demo')
 @section('content')
 <header class="flex flex-wrap items-start justify-between gap-4">
-    <div><p class="text-xs font-bold tracking-widest uppercase text-indigo-600">Fictional sample workspace</p><h1 class="mt-2 text-2xl font-semibold">Assessment overview</h1><p class="mt-2 text-sm text-slate-600">Preview only. No real employee records, management access, or database writes.</p></div>
-    <form method="POST" action="{{ route('demo.logout') }}">@csrf<button class="rounded-lg border border-slate-300 px-4 py-2 hover:bg-white focus-visible:outline-2 focus-visible:outline-indigo-600">Exit demo</button></form>
+    <div><p class="text-xs font-bold tracking-widest uppercase text-indigo-600">Fictional sample workspace</p><h1 class="mt-2 text-2xl font-semibold">Assessment overview</h1><p class="mt-2 text-sm text-slate-600">Sample employee form. Submissions appear in your demo admin dashboard; no production data is accessed.</p></div>
+    <a href="{{ route('demo.dashboard') }}" class="rounded-lg border border-indigo-300 px-4 py-2 text-indigo-700">Back to admin dashboard</a><form method="POST" action="{{ route('demo.logout') }}">@csrf<button class="rounded-lg border border-slate-300 px-4 py-2 hover:bg-white focus-visible:outline-2 focus-visible:outline-indigo-600">Exit demo</button></form>
 </header>
 <div class="grid sm:grid-cols-3 gap-4">
     @foreach(['Sample employee' => 'Alex Morgan', 'Sample department' => 'Product', 'Sample period' => 'Demo review'] as $label => $value)
