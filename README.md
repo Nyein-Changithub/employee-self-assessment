@@ -265,3 +265,26 @@ This project follows [Semantic Versioning](https://semver.org/).
 ## License
 
 Released under the [MIT License](https://opensource.org/licenses/MIT).
+
+## Public portfolio sandbox
+
+After deploying this commit, open `/demo/login` and use these intentionally
+public sample credentials:
+
+- Email: `demo@example.com`
+- Password: `PortfolioDemo2026!`
+
+This is a separate fixture-only preview, not an admin account. It never calls
+`Auth::login`, reads employee tables, or writes assessment records. Visitors can
+submit fictional answers, review the session result, and reset their sample.
+The full application still handles real persistence, RBAC, localization, and
+exports outside this sandbox. Demo access grants no permissions to `/admin`.
+
+The demo uses the existing Laravel session configuration (cookie sessions on
+Vercel); no account seeder, migration, or production data change is required.
+Deploy the app before publishing the new `/demo/login` link on the portfolio.
+Do not use real employee details in demo answers. Demo pages are English only.
+
+Run `php artisan test --filter=PortfolioDemoTest` for session isolation,
+validation, escaping, and no-database-access checks. Run `npm run build` before
+deployment so the new Blade class names are present in the Tailwind bundle.

@@ -15,6 +15,17 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('admin.login'));
 
+// Public portfolio sandbox: session-only fixtures, completely separate from admin auth/data.
+Route::prefix('demo')->name('demo.')->group(function () {
+    $controller = \App\Http\Controllers\Demo\PortfolioDemoController::class;
+    Route::get('/login', [$controller, 'loginForm'])->name('login');
+    Route::post('/login', [$controller, 'login'])->middleware('throttle:20,1')->name('login.attempt');
+    Route::get('/', [$controller, 'dashboard'])->name('dashboard');
+    Route::post('/submit', [$controller, 'submit'])->middleware('throttle:20,1')->name('submit');
+    Route::post('/reset', [$controller, 'reset'])->name('reset');
+    Route::post('/logout', [$controller, 'logout'])->name('logout');
+});
+
 Route::get('/lang/{locale}', function (string $locale) {
     abort_unless(in_array($locale, SetLocaleMiddleware::LOCALES, true), 404);
     session(['locale' => $locale]);

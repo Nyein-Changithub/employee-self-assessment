@@ -17,5 +17,6 @@
     </div>
     <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="remember"> {{ __('Remember me') }}</label>
     <button class="w-full rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2">{{ __('Log in') }}</button>
+    <a href="{{ route('demo.login') }}" class="block text-center text-sm text-indigo-700 underline">Explore the portfolio demo with sample data</a>
 </form>
 @endsection
